@@ -12,7 +12,7 @@ use Symfony\Component\Routing\Annotation\Route;
 
 final class CustomerDashboardController extends AbstractController
 {
-    #[Route('/dashboard', name: 'customer_dashboard')]
+    #[Route('/dashboards', name: 'customer_dashboard')]
     public function index(
         DishRepository $dishRepository,
         OrderRepository $orderRepository,
