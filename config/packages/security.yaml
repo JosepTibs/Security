@@ -25,18 +25,23 @@
 #         - { path: ^/dashboard, roles: ROLE_USER }
 
 security:
+    role_hierarchy:
+        ROLE_ADMIN: ROLE_USER
+        
     providers:
         in_memory:
             memory:
                 users:
-                    guest:
-                        password: guesty
-                        roles: ["ROLE_GUEST"]
-                    demo:
-                        password: demoy
-                        roles: ["ROLE_USER"]
+                    admin:
+                        password: '$2y$13$.nIkSKHQFXDbmv5ZOyhq5ulmjdnBArt5faV/9riYRo1fPKSzxSndS'
+                        roles: ['ROLE_ADMIN']
+                    user:
+                        password: '$2y$13$kjUg0TBNobPkNVC0qVUugOQJXjf7F/qnzXz6PJ.FdvizLfFP2f7AG'
+                        roles: ['ROLE_USER']
+
     password_hashers:
-        Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: "plaintext"
+        Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface:
+            algorithm: bcrypt
 
     firewalls:
         dev:

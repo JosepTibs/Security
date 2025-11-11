@@ -2,14 +2,15 @@
 
 namespace App\Controller;
 
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 
-class DashboardexampleController
+class DashboardexampleController extends AbstractController
 {
     #[Route('/dashboard', name: 'dashboard')]
     public function dashboard(): Response
     {
-        return new Response("Welcome to the dashboard! (protected area)");
+        return $this->render('dashboard.html.twig');
     }
 }
